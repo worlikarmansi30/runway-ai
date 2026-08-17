@@ -1,0 +1,26 @@
+customer_id,customer_name,industry,payment_terms_days,relationship_start_date,status
+CUST-001,Northstar Retail,Retail,30,2022-12-01,Active
+CUST-002,Horizon Health,Healthcare,30,2023-04-01,Active
+CUST-003,Apex Foods,Food & Beverage,30,2022-11-01,Active
+CUST-004,Summit Fitness,Fitness,30,2025-01-01,Active
+CUST-005,BlueWave Technologies,Technology,30,2022-04-01,Active
+CUST-006,Greenfield Dental,Healthcare,30,2022-09-01,Active
+CUST-007,UrbanNest Realty,Real Estate,30,2025-04-01,Active
+CUST-008,Lakefront Legal,Legal,45,2024-01-01,Active
+CUST-009,Elevate Education,Education,30,2025-06-01,Active
+CUST-010,Vertex Manufacturing,Manufacturing,30,2023-04-01,Active
+CUST-011,Beacon Consulting,Consulting,30,2022-02-01,Active
+CUST-012,Oak & Stone Interiors,Interior Design,45,2022-06-01,Active
+CUST-013,Momentum Logistics,Logistics,30,2024-01-01,Active
+CUST-014,Clearview Optics,Healthcare,45,2022-07-01,Active
+CUST-015,Silverline Hospitality,Hospitality,30,2024-11-01,Active
+CUST-016,Nexus Software,Technology,30,2023-12-01,Active
+CUST-017,Harbor Financial,Financial Services,30,2022-11-01,Active
+CUST-018,Evergreen Wellness,Wellness,30,2024-02-01,Active
+CUST-019,Metro Auto Group,Automotive,30,2022-07-01,Active
+CUST-020,Crescent Foods,Food & Beverage,30,2025-11-01,Active
+CUST-021,Brightline Media,Media,30,2023-06-01,Active
+CUST-022,Atlas Engineering,Engineering,30,2023-11-01,Active
+CUST-023,Sterling Medical,Healthcare,30,2022-10-01,Active
+CUST-024,Redwood Commerce,E-commerce,30,2023-03-01,Active
+CUST-025,Parkside Properties,Real Estate,45,2025-05-01,Active

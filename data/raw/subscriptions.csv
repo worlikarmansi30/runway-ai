@@ -1,0 +1,9 @@
+subscription_id,vendor_id,service_name,monthly_cost,next_billing_date,usage_level,business_criticality,status
+SUB-001,VEND-002,Cloud Hosting,1400.0,2026-08-22,High,Critical,Active
+SUB-002,VEND-005,Analytics Platform,950.0,2026-08-22,High,High,Active
+SUB-003,VEND-007,Security Monitoring,720.0,2026-08-22,High,Critical,Active
+SUB-004,VEND-009,Design Software,850.0,2026-08-22,Low,Low,Active
+SUB-005,VEND-010,CRM Platform,1100.0,2026-08-22,Medium,High,Active
+SUB-006,VEND-012,HR Platform,480.0,2026-08-22,Medium,Medium,Active
+SUB-007,VEND-014,Accounting Software,620.0,2026-08-22,High,Critical,Active
+SUB-008,VEND-015,Business Internet,760.0,2026-08-22,High,Critical,Active

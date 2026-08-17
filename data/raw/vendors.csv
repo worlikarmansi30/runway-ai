@@ -1,0 +1,16 @@
+vendor_id,vendor_name,category,payment_terms_days,relationship_start_date,status
+VEND-001,PixelWorks Studio,Creative Contractor,30,2023-11-01,Active
+VEND-002,CloudCore Hosting,Cloud Infrastructure,30,2024-01-01,Active
+VEND-003,Metro Office Solutions,Office Supplies,30,2023-01-01,Active
+VEND-004,TalentBridge Partners,Recruiting,30,2024-07-01,Active
+VEND-005,DataPulse Analytics,Analytics Software,30,2024-02-01,Active
+VEND-006,Chicago Workspace,Office & Rent,30,2023-10-01,Active
+VEND-007,SecureNet Systems,Cybersecurity,30,2024-04-01,Active
+VEND-008,BrightPrint Services,Printing,30,2025-07-01,Active
+VEND-009,DesignFlow,Design Software,30,2025-03-01,Active
+VEND-010,ConnectCRM,CRM Software,30,2024-03-01,Active
+VEND-011,LegalEdge Advisors,Legal Services,30,2023-12-01,Active
+VEND-012,PeopleFirst HR,HR Services,30,2024-12-01,Active
+VEND-013,AdReach Media,Advertising,30,2025-10-01,Active
+VEND-014,FinanceDesk,Accounting Software,30,2025-06-01,Active
+VEND-015,NorthLine Telecom,Telecommunications,30,2023-03-01,Active

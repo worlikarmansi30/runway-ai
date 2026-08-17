@@ -1,0 +1,16 @@
+bill_id,vendor_id,issue_date,due_date,amount,amount_paid,description,business_criticality,status
+BILL-001,VEND-001,2026-07-25,2026-08-24,7800.0,0.0,Creative production services,Medium,Open
+BILL-002,VEND-002,2026-07-21,2026-08-20,4200.0,0.0,Cloud infrastructure,Critical,Open
+BILL-003,VEND-003,2026-07-28,2026-08-27,1850.0,0.0,Office supplies,Low,Open
+BILL-004,VEND-004,2026-07-20,2026-08-19,6500.0,0.0,Recruiting services,Medium,Open
+BILL-005,VEND-005,2026-07-24,2026-08-23,2850.0,0.0,Analytics platform,High,Open
+BILL-006,VEND-006,2026-08-02,2026-09-01,12000.0,0.0,Office rent,Critical,Open
+BILL-007,VEND-007,2026-07-23,2026-08-22,3600.0,0.0,Cybersecurity services,Critical,Open
+BILL-008,VEND-008,2026-07-29,2026-08-28,2400.0,0.0,Client printing,Medium,Open
+BILL-009,VEND-009,2026-07-26,2026-08-25,2550.0,0.0,Design software licenses,Low,Open
+BILL-010,VEND-010,2026-07-27,2026-08-26,3300.0,0.0,CRM platform,High,Open
+BILL-011,VEND-011,2026-07-18,2026-08-17,5400.0,0.0,Legal services,Medium,Open
+BILL-012,VEND-012,2026-07-30,2026-08-29,1900.0,0.0,HR services,Medium,Open
+BILL-013,VEND-013,2026-07-22,2026-08-21,9200.0,0.0,Advertising campaign,Low,Open
+BILL-014,VEND-014,2026-07-25,2026-08-24,1860.0,0.0,Accounting platform,Critical,Open
+BILL-015,VEND-015,2026-07-24,2026-08-23,2280.0,0.0,Telecommunications,Critical,Open
