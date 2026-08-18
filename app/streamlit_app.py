@@ -43,486 +43,347 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    .stApp {
-        background:
-            radial-gradient(circle at 85% 0%, rgba(44, 98, 130, 0.12), transparent 30%),
-            #07111f;
-        color: #eef4f8;
+    :root {
+        --bg: #07111f;
+        --sidebar: #0b1726;
+        --surface: #0d1d2d;
+        --surface-2: #10243a;
+        --border: #243a50;
+        --border-strong: #35536d;
+        --text: #f4f8fb;
+        --muted: #9fb0bf;
+        --teal: #55d6d2;
+        --teal-soft: #8cddd7;
+        --green: #77d4b1;
+        --amber: #f0c978;
+        --red: #f19b93;
     }
 
-    [data-testid="stSidebar"] {
-        background: #0b1726;
-        border-right: 1px solid rgba(255,255,255,0.08);
+    html, body, [data-testid="stAppViewContainer"], .stApp {
+        background: var(--bg) !important;
+        color: var(--text) !important;
     }
 
-    [data-testid="stSidebar"] * {
-        color: #eef4f8;
-    }
-
-    .block-container {
-        max-width: 1500px;
-        padding-top: 2rem;
-        padding-bottom: 4rem;
-    }
-
-    h1, h2, h3 {
-        letter-spacing: -0.02em;
-    }
-
-    .eyebrow {
-        color: #70c7c1;
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        margin-bottom: 0.3rem;
-    }
-
-    .hero-title {
-        font-size: 2.7rem;
-        font-weight: 800;
-        line-height: 1;
-        margin: 0;
-        color: #f6fbff;
-    }
-
-    .hero-subtitle {
-        color: #9fb0bf;
-        font-size: 1rem;
-        margin-top: 0.6rem;
-        margin-bottom: 0;
-    }
-
-    .badge {
-        display: inline-block;
-        border: 1px solid rgba(112,199,193,0.45);
-        background: rgba(112,199,193,0.10);
-        color: #8cddd7;
-        padding: 0.35rem 0.65rem;
-        border-radius: 999px;
-        font-size: 0.78rem;
-        font-weight: 700;
-        margin-left: 0.5rem;
-    }
-
-    .panel {
-        background: rgba(13, 27, 43, 0.86);
-        border: 1px solid rgba(255,255,255,0.08);
-        border-radius: 16px;
-        padding: 1rem 1.1rem;
-        margin-bottom: 0.9rem;
-    }
-
-    .panel-label {
-        color: #8ea1b2;
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        margin-bottom: 0.25rem;
-    }
-
-    .panel-value {
-        color: #f4f8fb;
-        font-size: 1.25rem;
-        font-weight: 750;
-    }
-
-    .small-note {
-        color: #8295a7;
-        font-size: 0.82rem;
-        line-height: 1.45;
-    }
-
-    .status-safe {
-        color: #77d4b1;
-        font-weight: 700;
-    }
-
-    .status-pending {
-        color: #f0c978;
-        font-weight: 700;
-    }
-
-    .status-alert {
-        color: #f19b93;
-        font-weight: 700;
-    }
-
-    div[data-testid="stMetric"] {
-        background: rgba(13, 27, 43, 0.86);
-        border: 1px solid rgba(255,255,255,0.08);
-        padding: 1rem;
-        border-radius: 14px;
-    }
-
-    div[data-testid="stMetric"] label {
-        color: #8ea1b2 !important;
-    }
-
-    .stButton > button {
-        border-radius: 10px;
-        font-weight: 650;
-    }
-
-    [data-testid="stChatMessage"] {
-        background: rgba(13, 27, 43, 0.72);
-        border: 1px solid rgba(255,255,255,0.06);
-        border-radius: 14px;
-        padding: 0.35rem 0.6rem;
-        margin-bottom: 0.6rem;
-    }
-
-    div[data-baseweb="tab-list"] {
-        gap: 0.5rem;
-    }
-
-    div[data-baseweb="tab"] {
-        background: rgba(13, 27, 43, 0.75);
-        border-radius: 10px 10px 0 0;
-        padding-left: 1rem;
-        padding-right: 1rem;
-    }
-
-    /* ---------- Portfolio polish: contrast & interaction ---------- */
-
-    .stApp, .stApp p, .stApp li, .stApp span {
-        color: #dbe7f0;
-    }
-
-    [data-testid="stMarkdownContainer"] p,
-    [data-testid="stMarkdownContainer"] li {
-        color: #dbe7f0 !important;
-        line-height: 1.65;
-    }
-
-    [data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] p,
-    [data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] li {
-        color: #e7eff5 !important;
-    }
-
-    [data-testid="stChatMessage"] {
-        background: #0d1b2b;
-        border: 1px solid #20344a;
-        box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-    }
-
-    /* Tabs */
-    button[data-baseweb="tab"] {
-        color: #9eb0bf !important;
-    }
-
-    button[data-baseweb="tab"][aria-selected="true"] {
-        color: #ffffff !important;
-        background: #12243a !important;
-    }
-
-    button[data-baseweb="tab"][aria-selected="true"] p {
-        color: #ffffff !important;
-        font-weight: 700 !important;
-    }
-
-    /* Buttons */
-    .stButton > button {
-        background: #14263b;
-        color: #f5f9fc !important;
-        border: 1px solid #2b4259;
-        min-height: 2.65rem;
-        transition: all 0.15s ease;
-    }
-
-    .stButton > button p {
-        color: #f5f9fc !important;
-        font-weight: 700 !important;
-    }
-
-    .stButton > button:hover {
-        border-color: #70c7c1;
-        background: #193149;
-        color: #ffffff !important;
-    }
-
-    .stButton > button[kind="primary"] {
-        background: #1d756f !important;
-        border-color: #70c7c1 !important;
-        color: #ffffff !important;
-    }
-
-    .stButton > button[kind="primary"]:hover {
-        background: #238a82 !important;
-    }
-
-    /* Chat input */
-    [data-testid="stChatInput"] {
-        border: 1px solid #2b4259;
-        background: #0d1b2b;
-    }
-
-    [data-testid="stChatInput"] textarea {
-        color: #f5f9fc !important;
-    }
-
-    [data-testid="stChatInput"] textarea::placeholder {
-        color: #8498aa !important;
-        opacity: 1;
-    }
-
-    /* Alerts */
-    [data-testid="stAlert"] p {
-        color: inherit !important;
-        font-weight: 550;
-    }
-
-    /* Dataframes */
-    [data-testid="stDataFrame"] {
-        border: 1px solid #20344a;
-        border-radius: 12px;
-        overflow: hidden;
-    }
-
-    /* Metric readability */
-    [data-testid="stMetricValue"] {
-        color: #f6fbff !important;
-        font-weight: 750;
-    }
-
-    [data-testid="stMetricLabel"] p {
-        color: #9eb0bf !important;
-    }
-
-    /* Sidebar reset button should not turn white */
-    [data-testid="stSidebar"] .stButton > button {
-        background: #12243a !important;
-        color: #eef5f9 !important;
-        border-color: #294057 !important;
-    }
-
-    [data-testid="stSidebar"] .stButton > button p {
-        color: #eef5f9 !important;
-    }
-
-    /* Expanders / captions */
-    [data-testid="stExpander"] {
-        background: #0d1b2b;
-        border-color: #20344a;
-        border-radius: 12px;
-    }
-
-    .stCaptionContainer, [data-testid="stCaptionContainer"] {
-        color: #91a4b5 !important;
-    }
-
-    
-    /* ===== Final UI cleanup ===== */
-
-    /* Remove Streamlit's top chrome / blank header area */
-    [data-testid="stHeader"] {
-        display: none !important;
-        height: 0 !important;
-    }
-
+    [data-testid="stHeader"],
     [data-testid="stToolbar"],
     [data-testid="stDecoration"],
     [data-testid="stStatusWidget"] {
         display: none !important;
+        height: 0 !important;
     }
 
-    /* Pull app content upward after hiding header */
+    [data-testid="stMainBlockContainer"],
     .block-container {
+        max-width: 1500px !important;
         padding-top: 1.15rem !important;
         padding-bottom: 2.5rem !important;
+    }
+
+    [data-testid="stSidebar"] {
+        background: var(--sidebar) !important;
+        border-right: 1px solid rgba(255,255,255,.08) !important;
     }
 
     [data-testid="stSidebarContent"] {
         padding-top: 1.15rem !important;
     }
 
-    /* Tighter dashboard rhythm */
+    .stApp p, .stApp li, .stApp span,
+    [data-testid="stMarkdownContainer"] p,
+    [data-testid="stMarkdownContainer"] li,
+    [data-testid="stMainBlockContainer"] h1,
+    [data-testid="stMainBlockContainer"] h2,
+    [data-testid="stMainBlockContainer"] h3,
+    [data-testid="stMainBlockContainer"] h4,
+    [data-testid="stMainBlockContainer"] strong,
+    [data-testid="stSidebar"] * {
+        color: var(--text);
+    }
+
+    h1, h2, h3 { letter-spacing: -0.02em; }
+
+    .eyebrow {
+        color: var(--teal) !important;
+        font-size: .78rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        margin-bottom: .3rem;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        line-height: 1;
+        color: #fff !important;
+        margin: 0;
+    }
+
+    .hero-subtitle {
+        color: var(--muted) !important;
+        font-size: 1rem;
+        margin: .45rem 0 0;
+    }
+
+    .badge {
+        display: inline-block;
+        border: 1px solid rgba(112,199,193,.45);
+        background: rgba(112,199,193,.10);
+        color: var(--teal-soft) !important;
+        padding: .35rem .65rem;
+        border-radius: 999px;
+        font-size: .78rem;
+        font-weight: 700;
+        margin-left: .5rem;
+        vertical-align: middle;
+    }
+
+    .panel {
+        background: var(--surface) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 16px;
+        padding: 1rem 1.1rem;
+        margin-bottom: .9rem;
+    }
+
+    .panel-label {
+        color: #8ea1b2 !important;
+        font-size: .75rem;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        margin-bottom: .25rem;
+    }
+
+    .panel-value {
+        color: var(--text) !important;
+        font-size: 1.25rem;
+        font-weight: 750;
+        overflow-wrap: anywhere;
+    }
+
+    .small-note {
+        color: #91a4b5 !important;
+        font-size: .82rem;
+        line-height: 1.45;
+    }
+
+    .status-safe { color: var(--green) !important; font-weight: 700; }
+    .status-pending { color: var(--amber) !important; font-weight: 700; }
+    .status-alert { color: var(--red) !important; font-weight: 700; }
+
+    /* Financial cards: prevent ellipsis/truncation */
     div[data-testid="stMetric"] {
-        min-height: 105px !important;
-        padding: 0.85rem 0.95rem !important;
+        background: var(--surface) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 14px !important;
+        padding: .85rem .9rem !important;
+        min-height: 108px !important;
+        overflow: visible !important;
     }
 
-    div[data-testid="stMetric"] [data-testid="stMetricValue"] {
-        margin-top: 0.25rem !important;
+    [data-testid="stMetricLabel"] p {
+        color: #8fd6e5 !important;
+        font-size: .80rem !important;
+        white-space: normal !important;
     }
 
-    /* Reduce unnecessary vertical gaps */
-    .stMainBlockContainer > div {
-        gap: 0.55rem;
+    [data-testid="stMetricValue"] {
+        color: #fff !important;
+        font-weight: 750 !important;
+        font-size: clamp(1.35rem, 2vw, 2rem) !important;
+        line-height: 1.15 !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        overflow-wrap: anywhere !important;
     }
 
-    hr {
-        margin-top: 1rem !important;
-        margin-bottom: 1rem !important;
-        border-color: #1d3044 !important;
+    /* Tabs */
+    [data-testid="stTabs"],
+    [data-testid="stTabs"] > div,
+    div[data-baseweb="tab-panel"],
+    div[role="tabpanel"] {
+        background: transparent !important;
+        background-color: transparent !important;
     }
 
-    /* Brand-consistent active tab: remove Streamlit red */
+    div[data-baseweb="tab-list"] {
+        gap: .25rem !important;
+        margin-top: .15rem !important;
+    }
+
+    button[data-baseweb="tab"] {
+        background: transparent !important;
+        color: var(--muted) !important;
+        padding: .55rem .8rem !important;
+    }
+
+    button[data-baseweb="tab"] p { color: var(--muted) !important; }
+
+    button[data-baseweb="tab"][aria-selected="true"],
+    button[data-baseweb="tab"][aria-selected="true"] p {
+        color: var(--teal-soft) !important;
+        font-weight: 700 !important;
+    }
+
     div[data-baseweb="tab-highlight"] {
-        background-color: #70c7c1 !important;
+        background-color: var(--teal) !important;
     }
 
     div[data-baseweb="tab-border"] {
         background-color: #1d3044 !important;
     }
 
-    button[data-baseweb="tab"][aria-selected="true"] {
-        color: #8cddd7 !important;
+    /* Ask Runway AI heading */
+    div[role="tabpanel"] h2,
+    div[data-baseweb="tab-panel"] h2 {
+        color: var(--teal) !important;
+        font-weight: 800 !important;
+        opacity: 1 !important;
     }
 
-    button[data-baseweb="tab"][aria-selected="true"] p {
-        color: #8cddd7 !important;
+    /* Captions / helper text */
+    [data-testid="stCaptionContainer"],
+    [data-testid="stCaptionContainer"] p {
+        color: var(--muted) !important;
+        opacity: 1 !important;
     }
 
-    /* Cleaner tab spacing */
-    div[data-baseweb="tab-list"] {
-        gap: 0.25rem !important;
-        margin-top: 0.15rem !important;
+    /* Separators */
+    hr,
+    div[role="tabpanel"] hr,
+    div[data-baseweb="tab-panel"] hr {
+        display: block !important;
+        height: 1px !important;
+        border: 0 !important;
+        border-top: 1px solid #22384b !important;
+        margin: 1.2rem 0 !important;
+        background: transparent !important;
+        opacity: 1 !important;
     }
 
-    button[data-baseweb="tab"] {
-        padding: 0.55rem 0.8rem !important;
-    }
-
-    /* Hide Streamlit heading anchor/link icons */
-    [data-testid="stHeadingWithActionElements"] a,
-    .stMarkdown h1 a,
-    .stMarkdown h2 a,
-    .stMarkdown h3 a {
-        display: none !important;
-    }
-
-    /* Keep quick-action buttons compact */
+    /* Buttons */
+    div[data-testid="stButton"] > button,
     .stButton > button {
+        background: #132b40 !important;
+        background-color: #132b40 !important;
+        color: #fff !important;
+        border: 1px solid #315b78 !important;
+        border-radius: 10px !important;
         min-height: 2.45rem !important;
-        padding-top: 0.45rem !important;
-        padding-bottom: 0.45rem !important;
+        padding: .45rem .65rem !important;
+        font-weight: 700 !important;
     }
 
-    /* Give chat area comfortable breathing room */
+    div[data-testid="stButton"] > button *,
+    .stButton > button * {
+        color: #fff !important;
+        opacity: 1 !important;
+    }
+
+    div[data-testid="stButton"] > button:hover,
+    .stButton > button:hover {
+        background: #173a52 !important;
+        border-color: var(--teal) !important;
+    }
+
+    .stButton > button[kind="primary"] {
+        background: #1d756f !important;
+        border-color: var(--teal) !important;
+    }
+
+    .stButton > button[kind="primary"]:hover {
+        background: #238a82 !important;
+    }
+
+    .stButton > button:disabled {
+        background: #0d1c2b !important;
+        border-color: #1c3044 !important;
+    }
+
+    .stButton > button:disabled * {
+        color: #7f93a5 !important;
+    }
+
+    [data-testid="stSidebar"] .stButton > button {
+        background: #12243a !important;
+        border-color: #294057 !important;
+    }
+
+    /* Chat messages */
     [data-testid="stChatMessage"] {
-        padding: 0.55rem 0.75rem !important;
-    }
-
-    [data-testid="stChatInput"] {
-        margin-bottom: 0.6rem !important;
-    }
-
-    /* Slightly tighter hero */
-    .hero-title {
-        font-size: 2.5rem !important;
-    }
-
-    .hero-subtitle {
-        margin-top: 0.45rem !important;
-    }
-
-    
-    /* ===== FINAL CONTRAST PATCH ===== */
-
-    /* Active tab brand accent */
-    div[data-baseweb="tab-highlight"] {
-        background-color: #70c7c1 !important;
-    }
-
-    /* Chat message content: force readable text after reruns */
-    [data-testid="stChatMessage"] {
-        background: #0f2032 !important;
+        background: var(--surface-2) !important;
         border: 1px solid #294057 !important;
+        border-radius: 14px !important;
+        padding: .55rem .75rem !important;
+        margin-bottom: .6rem !important;
     }
 
     [data-testid="stChatMessage"] p,
     [data-testid="stChatMessage"] li,
     [data-testid="stChatMessage"] strong,
     [data-testid="stChatMessage"] em,
-    [data-testid="stChatMessage"] div {
-        color: #eef5f9 !important;
-    }
-
-    /* Normal enabled quick-action buttons */
-    .stButton > button:not(:disabled) {
-        background: #142a40 !important;
-        border: 1px solid #35536d !important;
-        color: #f7fbfd !important;
-    }
-
-    .stButton > button:not(:disabled) p {
-        color: #f7fbfd !important;
+    [data-testid="stChatMessage"] span {
+        color: var(--text) !important;
         opacity: 1 !important;
     }
 
-    .stButton > button:not(:disabled):hover {
-        background: #19364f !important;
-        border-color: #70c7c1 !important;
-    }
-
-    /* Disabled controls: visibly disabled, but still readable */
-    .stButton > button:disabled {
-        background: #0d1c2b !important;
-        border: 1px solid #1c3044 !important;
-        color: #7f93a5 !important;
+    /* Chat input: light field with dark, visible typing */
+    div[data-testid="stChatInput"],
+    div[data-testid="stChatInput"] [data-baseweb="textarea"],
+    div[data-testid="stChatInput"] [data-baseweb="textarea"] > div {
+        background: #f4f7fb !important;
+        background-color: #f4f7fb !important;
+        border-color: #35536d !important;
         opacity: 1 !important;
     }
 
-    .stButton > button:disabled p,
-    .stButton > button:disabled span {
-        color: #7f93a5 !important;
-        opacity: 1 !important;
-    }
-
-    /* Chat input in both enabled and temporarily-disabled states */
-    [data-testid="stChatInput"] {
-        background: #102238 !important;
-        border: 1px solid #35536d !important;
-        opacity: 1 !important;
-    }
-
-    [data-testid="stChatInput"] textarea {
+    div[data-testid="stChatInput"] textarea,
+    div[data-testid="stChatInput"] textarea:focus,
+    div[data-testid="stChatInput"] textarea:active,
+    div[data-testid="stChatInput"] textarea:hover,
+    div[data-testid="stChatInput"] [data-baseweb="textarea"] textarea {
+        color: #07111f !important;
+        -webkit-text-fill-color: #07111f !important;
+        caret-color: #07111f !important;
         background: transparent !important;
-        color: #f4f8fb !important;
-        -webkit-text-fill-color: #f4f8fb !important;
         opacity: 1 !important;
     }
 
-    [data-testid="stChatInput"] textarea::placeholder {
-        color: #a3b4c2 !important;
-        -webkit-text-fill-color: #a3b4c2 !important;
+    div[data-testid="stChatInput"] textarea::placeholder {
+        color: #687b8d !important;
+        -webkit-text-fill-color: #687b8d !important;
         opacity: 1 !important;
     }
 
-    [data-testid="stChatInput"] textarea:disabled {
-        color: #b5c3ce !important;
-        -webkit-text-fill-color: #b5c3ce !important;
-        opacity: 1 !important;
+    /* Alerts, expanders, dataframe */
+    [data-testid="stAlert"] p { color: inherit !important; }
+
+    [data-testid="stExpander"] {
+        background: var(--surface) !important;
+        border-color: var(--border) !important;
+        border-radius: 12px !important;
     }
 
-    [data-testid="stChatInput"] textarea:disabled::placeholder {
-        color: #8297a8 !important;
-        -webkit-text-fill-color: #8297a8 !important;
-        opacity: 1 !important;
+    [data-testid="stDataFrame"] {
+        border: 1px solid var(--border) !important;
+        border-radius: 12px !important;
+        overflow: hidden !important;
     }
 
-    /* Keep metric cards exactly in the strong populated style */
-    [data-testid="stMetric"] {
-        background: #0d1d2d !important;
-        border: 1px solid #243a50 !important;
+    /* Hide heading link icons */
+    [data-testid="stHeadingWithActionElements"] a,
+    .stMarkdown h1 a, .stMarkdown h2 a, .stMarkdown h3 a {
+        display: none !important;
     }
 
-    [data-testid="stMetricValue"] {
-        color: #ffffff !important;
+    /* Responsive safety */
+    @media (max-width: 1100px) {
+        [data-testid="stMetricValue"] {
+            font-size: 1.35rem !important;
+        }
+        .hero-title { font-size: 2.15rem !important; }
     }
-
-    [data-testid="stMetricLabel"] p {
-        color: #8fd6e5 !important;
-    }
-
-    
-    /* Defensive reset: tab panels/content must stay on the app navy background */
-    [data-baseweb="tab-panel"],
-    div[role="tabpanel"] {
-        background: transparent !important;
-    }
-
     </style>
     """,
     unsafe_allow_html=True,
