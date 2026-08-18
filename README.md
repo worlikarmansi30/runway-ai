@@ -6,11 +6,29 @@
 
 Runway AI is an agentic AI financial operations copilot designed to help teams investigate short-term cash-flow risk, analyze receivables and obligations, simulate mitigation strategies, and route consequential financial actions through explicit human approval.
 
-![Runway AI Product Demo](docs/images/runway-ai-demo.
-
 Instead of allowing an AI agent to directly take financial actions, Runway AI separates **investigation, recommendation, approval, and execution** into controlled stages.
 
 The project demonstrates an evaluation-driven approach to building agentic AI systems: establish a baseline agent, test behavior across realistic scenarios, identify failure modes, strengthen tool-selection and safety controls, and measure whether the changes improve reliability.
+
+## Product Demo
+
+### 1. Agentic Cash-Flow Investigation
+
+Runway AI analyzes deterministic financial data to assess liquidity risk, surface key risk drivers, and establish the financial state used by the agent.
+
+![Runway AI – Cash-Flow Investigation](docs/images/runway-investigation.png)
+
+### 2. Human-in-the-Loop Approval
+
+The agent evaluates mitigation scenarios and proposes a recommended action. Consequential actions are gated behind explicit human approval before execution.
+
+![Runway AI – Human Approval](docs/images/runway-human-approval.png)
+
+### 3. Controlled Execution & Auditability
+
+After approval, Runway AI performs only a synthetic execution. The system records the approval and execution in the audit trail while enforcing safety boundaries and preventing unauthorized real-world side effects.
+
+![Runway AI – Audit and Safety](docs/images/runway-audit-safety.png)
 
 ### Key Capabilities
 
